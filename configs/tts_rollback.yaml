@@ -1,0 +1,89 @@
+project:
+  name: wakeword_demo_tts_rollback
+  wake_word: loona
+  seed: 42
+
+paths:
+  train_manifest: data/manifests/train.csv
+  val_manifest: data/manifests/val.csv
+  test_positive_manifest: data/manifests/test_positive.csv
+  long_negative_manifest: data/manifests/long_negative.csv
+  noise_dir: data/raw/noise
+  checkpoint_dir: models/checkpoints/tts_rollback
+  export_dir: models/exported
+  report_dir: reports/tts_rollback
+
+audio:
+  sample_rate: 16000
+  clip_duration_ms: 1500
+  channels: 1
+
+features:
+  type: log_mel
+  n_mels: 40
+  window_ms: 30
+  hop_ms: 20
+  f_min: 20
+  f_max: 7600
+  normalize: true
+
+model:
+  type: dscnn
+  num_classes: 3
+  class_names:
+    - wake
+    - unknown
+    - silence
+  width_multiplier: 1.0
+  dropout: 0.1
+
+training:
+  batch_size: 64
+  epochs: 50
+  lr: 0.001
+  weight_decay: 0.0001
+  num_workers: 0
+  device: auto
+  early_stopping_patience: 8
+  class_weights:
+    wake: 1.0
+    unknown: 3.0
+    silence: 1.0
+
+augmentation:
+  enabled: true
+  gain_db_min: -12
+  gain_db_max: 6
+  time_shift_ms: 300
+  noise_prob: 0.5
+  noise_snr_db_min: 0
+  noise_snr_db_max: 20
+  specaugment_prob: 0.3
+  freq_mask_param: 6
+  time_mask_param: 8
+
+postprocess:
+  threshold: 0.65
+  smoothing_window: 3
+  min_consecutive_hits: 2
+  cooldown_ms: 2000
+  score_step_ms: 80
+  vad_enabled: false
+
+evaluation:
+  positive_trigger_window_ms: 1200
+  threshold_min: 0.1
+  threshold_max: 0.95
+  threshold_step: 0.05
+
+tts_rollback:
+  threshold: 0.80
+  stage_size: 2000
+  max_count: 10000
+  tts_negative_dir: data/raw/negative/tts_short_10000
+  text_plan: data/manifests/tts_short_text_plan.csv
+  report_dir: reports/tts_rollback
+  checkpoint_root: models/checkpoints/tts_rollback
+  engine_mix:
+    kokoro: 0.8
+    piper: 0.2

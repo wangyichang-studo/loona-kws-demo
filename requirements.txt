@@ -1,0 +1,16 @@
+numpy>=1.24
+PyYAML>=6.0
+torch>=2.0
+pytest>=8.0
+sounddevice>=0.4
+onnx>=1.15
+onnxruntime>=1.17
+onnxscript>=0.1
+datasets[audio]>=2.19
+soundfile>=0.12
+scipy>=1.10
+fastapi>=0.115
+uvicorn>=0.30
+websockets>=12
+pypinyin>=0.51
+faster-whisper>=1.1

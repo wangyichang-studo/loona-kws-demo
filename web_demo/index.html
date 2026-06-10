@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loona 纯唤醒测试</title>
+    <link rel="stylesheet" href="styles.css?v=mobile-v5-20260603" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div class="brandBlock">
+          <span class="eyebrow">V5 ZERO LATENCY · 纯唤醒版</span>
+          <h1>Loona 纯唤醒</h1>
+        </div>
+        <p id="statusLine" class="statusPill">正在连接...</p>
+      </section>
+
+      <section class="commandBar">
+        <div class="mobileDockStatus" aria-label="手机常驻状态">
+          <div class="dockStatusItem" id="dockMicState">
+            <span></span>
+            <strong>麦克风</strong>
+            <em>待机</em>
+          </div>
+          <div class="dockStatusItem" id="dockWakeState">
+            <span></span>
+            <strong>唤醒</strong>
+            <em>空闲</em>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="connectBtn" type="button">连接</button>
+          <button id="singleBtn" type="button" disabled>单次</button>
+          <button id="continuousBtn" type="button" disabled>连续</button>
+          <button id="stopBtn" type="button" disabled>停止</button>
+          <label class="fileButton">
+            文件
+            <input id="fileInput" type="file" accept="audio/*" />
+          </label>
+        </div>
+      </section>
+
+      <div class="dashboardGrid">
+        <section class="meterBand">
+          <div class="meterHeader">
+            <span>唤醒分数</span>
+            <strong id="scoreValue">0.000</strong>
+          </div>
+          <div class="scoreBreakdown" aria-label="V4 短音分支分数">
+            <span>基础 <strong id="baseScoreValue">0.000</strong></span>
+            <span>短音 <strong id="shortScoreValue">0.000</strong></span>
+            <span>最终 <strong id="finalScoreValue">0.000</strong></span>
+          </div>
+          <div class="meter"><div id="scoreFill"></div></div>
+          <div class="waveformPanel" title="实时麦克风波形">
+            <div class="waveformHeader">
+              <span>麦克风波形</span>
+              <strong id="waveformState">实时</strong>
+            </div>
+            <canvas id="waveformCanvas" aria-label="麦克风实时波形"></canvas>
+          </div>
+          <div class="energyPanel" title="实时麦克风能量">
+            <div class="energyHeader">
+              <span>麦克风能量</span>
+              <strong id="energyValue">0.000</strong>
+            </div>
+            <div id="energyBars" class="energyBars" aria-label="麦克风能量图"></div>
+          </div>
+          <div class="stats">
+            <span id="triggerState">空闲</span>
+            <span id="thresholdState">阈值 --</span>
+            <span id="deviceState">设备 --</span>
+          </div>
+        </section>
+
+        <section class="settingsBand">
+          <div class="sectionHeader">
+            <h2>状态</h2>
+            <span id="modeState">模式：空闲</span>
+          </div>
+          <div class="testStatus">
+            <div class="statusLight" id="micLight" title="麦克风输入音量">
+              <span></span>
+              <strong>麦克风</strong>
+            </div>
+            <div class="statusLight" id="resultLight" title="当前测试结果">
+              <span></span>
+              <strong id="resultText">就绪</strong>
+            </div>
+          </div>
+          <div class="thresholdControl">
+            <label for="thresholdSlider">阈值</label>
+            <input id="thresholdSlider" type="range" min="0" max="1" step="0.01" value="0.30" />
+            <input id="thresholdInput" type="number" min="0" max="1" step="0.01" value="0.30" />
+          </div>
+        </section>
+
+        <section class="recordBand">
+          <div>
+            <h2>数据记录</h2>
+            <p id="recordingState">尚未保存录音</p>
+          </div>
+          <div class="recordControls">
+            <label class="checkboxLine">
+              <input id="autoRecordToggle" type="checkbox" checked />
+              自动保存测试数据
+            </label>
+            <button id="saveWakeBtn" type="button" disabled>保存成功唤醒</button>
+            <button id="saveMissBtn" type="button" disabled>保存漏唤醒</button>
+            <button id="saveFalseWakeBtn" type="button" disabled>保存误唤醒</button>
+          </div>
+        </section>
+
+        <section class="logBand">
+          <h2>事件</h2>
+          <ol id="eventLog"></ol>
+        </section>
+      </div>
+    </main>
+    <script src="app.js?v=mobile-v5-20260603"></script>
+  </body>
+</html>
